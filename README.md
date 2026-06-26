@@ -1,67 +1,90 @@
-🕵️ Crime Information Extraction & Analysis System 🚔
+# 🕵️ Crime Information Extraction & Analysis System 🚔
 
-Welcome to the Crime Information Extraction & Analysis System, an intelligent web-based application that automates the extraction and analysis of information from crime reports and related documents. By leveraging the power of Optical Character Recognition (OCR) and Natural Language Processing (NLP), the system transforms unstructured crime documents into meaningful, structured information for easier investigation and analysis.
+Welcome to the **Crime Information Extraction & Analysis System**, an intelligent web-based application that automates the extraction and analysis of information from crime reports and related documents. By leveraging the power of **Optical Character Recognition (OCR)** and **Natural Language Processing (NLP)**, the system transforms unstructured crime documents into meaningful, structured information for easier investigation and analysis.
 
-💡 About the Project
+---
 
-The Crime Information Extraction & Analysis System is a full-stack web application developed to assist law enforcement agencies, investigators, and analysts in processing crime-related documents efficiently.
+## 💡 About the Project
+
+The **Crime Information Extraction & Analysis System** is a full-stack web application developed to assist law enforcement agencies, investigators, and analysts in processing crime-related documents efficiently.
 
 Traditionally, extracting information from FIRs, witness statements, or crime reports is a manual and time-consuming task. This project automates the process by extracting text from uploaded documents/images and identifying crucial entities such as crime type, victim details, accused details, locations, dates, and severity levels.
 
 The system aims to reduce manual effort, improve accuracy, and enable faster crime analysis through intelligent document processing.
 
-🔧 Tech Stack
-🖥️ Frontend
-HTML5 – Structure and content of web pages
-CSS3 – Styling and responsive design
-Bootstrap – Responsive UI components and layouts
-JavaScript – Interactive client-side functionality
-Jinja2 – Dynamic template rendering with Flask
-🧠 Backend
-Python
-Flask – Web framework for backend development
-OCR (Tesseract OCR) – Text extraction from images/documents
-Natural Language Processing (spaCy/NLTK) – Information extraction and text analysis
-🗃️ Database
-SQLite – Lightweight database for storing extracted crime records
-📚 Additional Libraries
-OpenCV – Image preprocessing for improved OCR accuracy
-Pandas – Data manipulation and analysis
-Matplotlib – Data visualization and crime statistics
-NumPy – Numerical computations
-🛠️ Additional Tools
-Git & GitHub – Version control and collaboration
-VS Code – Development environment
-✨ Features
+---
 
-📄 Document Upload – Upload crime reports, FIRs, or scanned documents.
+## 🔧 Tech Stack
 
-🔍 OCR-Based Text Extraction – Extract textual information from uploaded images and scanned documents automatically.
+### 🖥️ Frontend
 
-🧠 Named Entity Recognition (NER) – Identify and extract important entities such as:
+* HTML5
+* CSS3
+* Bootstrap
+* JavaScript
+* Jinja2
 
-Victim Name
-Accused Name
-Crime Type
-Location
-Date and Time
-Weapons Involved
+### 🧠 Backend
 
-⚠️ Crime Severity Analysis – Predict and classify the severity level of the crime based on extracted information.
+* Python
+* Flask
+* Tesseract OCR
+* spaCy / NLTK
 
-📊 Crime Analytics Dashboard – Visualize crime statistics and trends using graphs and charts.
+### 🗃️ Database
 
-💾 Data Storage – Store extracted records securely for future reference and analysis.
+* SQLite
 
-🎨 User-Friendly Interface – Clean, intuitive, and responsive web interface.
+### 📚 Additional Libraries
 
-📱 Responsive Design – Accessible across desktops, tablets, and mobile devices.
+* OpenCV
+* Pandas
+* NumPy
+* Matplotlib
 
-🚀 How It Works
-Upload a crime-related document or image.
-The system preprocesses the image for better readability.
-OCR extracts text from the uploaded document.
-NLP techniques analyze the extracted text.
-Important entities and crime details are identified and structured.
-The system predicts the severity level of the crime.
-Results are displayed to the user along with analytical insights.
+### 🛠️ Additional Tools
+
+* Git & GitHub
+* VS Code
+
+---
+
+## ✨ Features
+
+* 📄 **Document Upload** – Upload crime reports and scanned documents.
+* 🔍 **OCR-Based Text Extraction** – Extract text from images automatically.
+* 🧠 **Named Entity Recognition (NER)** – Identify victim, accused, crime type, location, and dates.
+* ⚠️ **Crime Severity Analysis** – Predict the severity level of crimes.
+* 📊 **Crime Analytics Dashboard** – Visualize crime statistics and trends.
+* 💾 **Data Storage** – Store extracted information securely.
+* 🎨 **User-Friendly Interface** – Clean and responsive design.
+
+---
+
+## 🚀 How It Works
+
+1. Upload a crime-related document or image.
+2. OCR extracts text from the document.
+3. NLP analyzes the extracted text.
+4. Important entities are identified.
+5. Crime severity is predicted.
+6. Results are displayed in a structured format.
+
+---
+
+## 📸 Screenshots
+
+### 🏠 Home Page
+
+
+### 📄 Document Upload Page
+
+
+### 🔍 Extracted Information Page
+
+
+### 📊 Crime Analytics Dashboard
+
+
+
+
