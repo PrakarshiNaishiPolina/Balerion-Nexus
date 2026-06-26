@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Case History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/dashboard.css') }}">
+                     <link rel="stylesheet"
+href="{{ url_for('static', filename='css/cursor.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <h1>Case History</h1>
+
+    <div class="table-section">
+
+        <table>
+
+            <tr>
+                <th>FIR No</th>
+                <th>Victim</th>
+                <th>Crime</th>
+                <th>Severity</th>
+                <th>Location</th>
+            </tr>
+
+            {% for case in cases %}
+
+            <tr>
+                <td>{{ case[1] }}</td>
+                <td>{{ case[2] }}</td>
+                <td>{{ case[6] }}</td>
+                <td>{{ case[8] }}</td>
+                <td>{{ case[5] }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+<script src="{{ url_for('static',
+filename='js/cursor.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Sign Up - NEXUS CRIME AI</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/cursor.css') }}"
+    />
+  </head>
+  <body>
+    <div class="auth-container">
+      <div class="auth-card">
+        <h1>NEXUS CRIME AI</h1>
+        <h2>Create Officer Account</h2>
+        {% with messages = get_flashed_messages() %} {% if messages %} {% for
+        message in messages %}
+        <p style="color: #06b6d4; text-align: center; margin-bottom: 15px">
+          {{ message }}
+        </p>
+        {% endfor %} {% endif %} {% endwith %}
+
+        <form method="POST">
+          <input
+            type="text"
+            name="full_name"
+            placeholder="Full Name"
+            required
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Official Email"
+            required
+          />
+
+          <input
+            type="text"
+            name="officer_id"
+            placeholder="Officer ID"
+            required
+          />
+
+          <input
+            type="password"
+            name="password"
+            placeholder="Password"
+            required
+          />
+
+          <button type="submit">Create Account</button>
+        </form>
+
+        <p>
+          Already have an account?
+          <a href="{{ url_for('login') }}"> Login </a>
+        </p>
+      </div>
+    </div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <script src="{{ url_for('static',
+filename='js/cursor.js') }}"></script>
+  </body>
+</html>

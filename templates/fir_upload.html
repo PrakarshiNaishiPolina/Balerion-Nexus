@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload FIR - NEXUS CRIME AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+           <link rel="stylesheet"
+href="{{ url_for('static', filename='css/cursor.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>NEXUS AI</h2>
+
+        <ul>
+
+            <li>
+                <a href="{{ url_for('dashboard') }}">
+                    <i class="fas fa-chart-line"></i> Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="{{ url_for('upload_fir') }}">
+                    <i class="fas fa-file-upload"></i> Upload FIR
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fas fa-folder-open"></i> Cases
+                </a>
+            </li>
+
+            <li>
+                <a href="#">
+                    <i class="fas fa-user-secret"></i> Suspects
+                </a>
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <h1>Upload FIR Document</h1>
+
+        <br><br>
+
+        <div class="upload-box">
+
+            <form method="POST"
+                  action="/process_fir"
+                  enctype="multipart/form-data">
+
+                <input type="file"
+                       name="fir_file"
+                       required>
+
+                <br><br>
+
+                <button type="submit">
+                    Upload & Analyze
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+<script src="{{ url_for('static',
+filename='js/cursor.js') }}"></script>
+ 
+</body>
+</html>

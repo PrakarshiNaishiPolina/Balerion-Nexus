@@ -1,0 +1,180 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Dashboard - NEXUS CRIME AI</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/cursor.css') }}"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Sidebar -->
+
+      <div class="sidebar">
+        <h2>NEXUS AI</h2>
+
+        <ul>
+          <li>
+            <a href="#"><i class="fas fa-chart-line"></i> Dashboard</a>
+          </li>
+
+          <li>
+            <a href="{{ url_for('upload_fir') }}">
+              <i class="fas fa-file-upload"></i> Upload FIR</a
+            >
+          </li>
+
+          <li>
+            <a href="#"><i class="fas fa-folder-open"></i> Cases</a>
+          </li>
+
+          <li>
+            <a href="#"><i class="fas fa-user-secret"></i> Suspects</a>
+          </li>
+
+          <li>
+            <a href="#"><i class="fas fa-chart-pie"></i> Analytics</a>
+          </li>
+          <li>
+            <a href="{{ url_for('crime_map') }}">
+              <i class="fas fa-map-marker-alt"></i>
+              Crime Map
+            </a>
+          </li>
+
+          <li>
+            <a href="#"><i class="fas fa-file-pdf"></i> Reports</a>
+          </li>
+
+          <li>
+            <a href="#"><i class="fas fa-right-from-bracket"></i> Logout</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Main Content -->
+
+      <div class="main-content">
+        <div class="top-bar">
+          <h1>Dashboard</h1>
+
+          <div class="user">Welcome Officer</div>
+        </div>
+
+        <!-- Cards -->
+
+        <div class="cards">
+          <div class="card">
+            <h3>Total FIRs</h3>
+            <h1>{{ total_firs }}</h1>
+          </div>
+
+          <div class="card">
+            <h3>High Severity</h3>
+            <h1>{{ high_cases }}</h1>
+          </div>
+
+          <div class="card">
+            <h3>Suspects</h3>
+            <h1>51</h1>
+          </div>
+
+          <div class="card">
+            <h3>Open Cases</h3>
+            <h1>37</h1>
+          </div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-card">
+            <h2>Crime Distribution</h2>
+
+            <canvas id="crimeChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent Cases -->
+
+        <div class="table-section">
+          <h2>Recent Cases</h2>
+
+          <table>
+            <tr>
+              <th>FIR ID</th>
+              <th>Crime</th>
+              <th>Location</th>
+              <th>Severity</th>
+            </tr>
+
+            <tr>
+              <td>FIR001</td>
+              <td>Theft</td>
+              <td>Vijayawada</td>
+              <td>Medium</td>
+            </tr>
+
+            <tr>
+              <td>FIR002</td>
+              <td>Fraud</td>
+              <td>Guntur</td>
+              <td>High</td>
+            </tr>
+
+            <tr>
+              <td>FIR003</td>
+              <td>Robbery</td>
+              <td>Mangalagiri</td>
+              <td>Critical</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <script src="{{ url_for('static',
+filename='js/cursor.js') }}"></script>
+    <script>
+      const crimes = JSON.parse("{{ crimes | tojson | safe }}");
+      const counts = JSON.parse("{{ counts | tojson | safe }}");
+
+      const ctx = document.getElementById("crimeChart");
+
+      new Chart(ctx, {
+        type: "pie",
+
+        data: {
+          labels: crimes,
+
+          datasets: [
+            {
+              data: counts,
+
+              backgroundColor: [
+                "#3B82F6",
+                "#06B6D4",
+                "#10B981",
+                "#F59E0B",
+                "#EF4444",
+                "#8B5CF6",
+              ],
+            },
+          ],
+        },
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>OCR Result</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static',
+          filename='css/dashboard.css') }}">
+           <link rel="stylesheet"
+href="{{ url_for('static', filename='css/cursor.css') }}">
+</head>
+
+<body>
+
+<div class="main-content">
+
+    <h1>OCR Extraction Result</h1>
+
+    <br><br>
+
+    <div class="table-section">
+
+        <h2>Extracted Text</h2>
+
+        <br>
+
+        <textarea
+            rows="20"
+            style="
+                width:100%;
+                background:#0F172A;
+                color:white;
+                padding:20px;
+                border:none;
+                border-radius:15px;
+            ">{{ text }}</textarea>
+
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('upload_fir') }}">
+        Upload Another FIR
+    </a>
+    <br><br>
+
+<a href="/{{ pdf_path }}"
+   target="_blank"
+   style="
+      background:#3B82F6;
+      color:white;
+      padding:12px 20px;
+      border-radius:10px;
+      text-decoration:none;
+   ">
+
+    Download Investigation Report
+
+</a>
+    <div class="table-section">
+
+    <h2>Extracted Information</h2>
+
+    <br>
+
+    <table>
+
+        <tr>
+            <th>Field</th>
+            <th>Value</th>
+        </tr>
+
+        <tr>
+            <td>FIR Number</td>
+            <td>{{ data.fir_number }}</td>
+        </tr>
+
+        <tr>
+            <td>Date</td>
+            <td>{{ data.date }}</td>
+        </tr>
+
+        <tr>
+            <td>Victim Name</td>
+            <td>{{ data.victim_name }}</td>
+        </tr>
+
+        <tr>
+            <td>Accused Name</td>
+            <td>{{ data.accused_name }}</td>
+        </tr>
+
+        <tr>
+            <td>Police Station</td>
+            <td>{{ data.police_station }}</td>
+        </tr>
+
+        <tr>
+            <td>Location</td>
+            <td>{{ data.location }}</td>
+        </tr>
+
+        <tr>
+            <td>Crime Type</td>
+            <td>{{ data.crime_type }}</td>
+        </tr>
+
+        <tr>
+            <td>Predicted Crime</td>
+            <td>{{ data.predicted_crime }}</td>
+        </tr>
+        <tr>
+    <td>Severity Level</td>
+    <td>{{ data.severity }}</td>
+</tr>
+
+    </table>
+
+</div>
+
+</div>
+<div class="cursor-dot"></div>
+<div class="cursor-outline"></div>
+
+<script src="{{ url_for('static',
+filename='js/cursor.js') }}"></script>
+
+</body>
+</html>

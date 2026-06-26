@@ -1,0 +1,176 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background: linear-gradient(
+        135deg,
+        #020617,
+        #0F172A,
+        #1E293B
+    );
+
+    color:#fff;
+    overflow:hidden;
+position:relative;
+}
+
+
+.auth-container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.auth-card{
+
+    width:420px;
+
+    background:rgba(255,255,255,0.06);
+
+    backdrop-filter: blur(14px);
+
+    padding:40px;
+
+    border-radius:25px;
+
+    border:1px solid rgba(255,255,255,0.1);
+
+    box-shadow:0 8px 32px rgba(0,0,0,0.4);
+}
+
+.auth-card h1{
+    text-align:center;
+    color:#3B82F6;
+    margin-bottom:10px;
+}
+
+.auth-card h2{
+    text-align:center;
+    margin-bottom:30px;
+    color:#cbd5e1;
+}
+
+.auth-card form{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.auth-card input{
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,0.08);
+
+    color:white;
+
+    outline:none;
+}
+
+.auth-card input::placeholder{
+    color:#94A3B8;
+}
+
+.auth-card button{
+
+    padding:14px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    background:#3B82F6;
+
+    color:white;
+
+    font-size:16px;
+
+    transition:0.3s;
+}
+
+.auth-card button:hover{
+
+    background:#06B6D4;
+
+    transform:translateY(-2px);
+}
+
+.auth-card p{
+
+    text-align:center;
+
+    margin-top:20px;
+}
+
+.auth-card a{
+
+    color:#06B6D4;
+
+    text-decoration:none;
+}
+body::before{
+    content:'';
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:#3B82F6;
+    filter:blur(180px);
+    opacity:0.15;
+    top:-200px;
+    left:-200px;
+    animation:move1 12s infinite alternate;
+}
+
+body::after{
+    content:'';
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:#06B6D4;
+    filter:blur(180px);
+    opacity:0.12;
+    bottom:-200px;
+    right:-200px;
+    animation:move2 10s infinite alternate;
+}
+
+@keyframes move1{
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(200px,150px);
+    }
+}
+
+@keyframes move2{
+    from{
+        transform:translate(0,0);
+    }
+
+    to{
+        transform:translate(-150px,-150px);
+    }
+}
+
+.auth-card{
+    position:relative;
+    z-index:10;
+}
